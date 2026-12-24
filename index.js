@@ -1,6 +1,8 @@
 require('dotenv').config();
 
-const {Octokit} = require('@octokit/rest');
+const {Octokit} = require('@octokit/core');
+const {legacyRestEndpointMethods} = require('@octokit/plugin-rest-endpoint-methods');
+const OctokitWithGists = Octokit.plugin(legacyRestEndpointMethods);
 const fetch = require('node-fetch');
 
 // GitHub Gists env variables
@@ -11,7 +13,7 @@ const {
 	TG_BOT_SECRET
 } = process.env;
 
-const octokit = new Octokit({ auth: `token ${GH_TOKEN}` }) // Instantiate Octokit
+const octokit = new OctokitWithGists({ auth: `token ${GH_TOKEN}` }) // Instantiate Octokit
 
 const getOldData = async () => {
 	const gist = await octokit.gists.get({ gist_id: GIST_ID });

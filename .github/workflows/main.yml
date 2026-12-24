@@ -1,26 +1,26 @@
-name: "GitHub Followers Tracker"
+name: 'GitHub Followers Tracker'
 
 on:
   push:
     branches:
       - master
   schedule:
-    - cron: "0 10 * * *"
+    - cron: '0 10 * * *'
 
 jobs:
   bot:
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v6
 
     - name: Install Node
-      uses: actions/setup-node@v1
+      uses: actions/setup-node@v7
       with:
-        node-version: '13.x'
+        node-version: '24.x'
 
     - name: Install NPM dependancies
-      run: npm install
+      run: npm ci
 
     - name: Run code
       run: node index
